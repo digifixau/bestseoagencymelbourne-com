@@ -30,28 +30,33 @@ const credentials = [
   },
 ];
 
-const team = [
+const team: {
+  initials: string;
+  name: string;
+  title: string;
+  bio?: string;
+}[] = [
   {
-    initials: "DH",
-    name: "Daniel Hartley",
+    initials: "NC",
+    name: "Nel Cooray",
     title: "Founder & Head of Strategy",
-    bio: "Former Google Search Quality evaluator. 16 years in SEO across AU, UK, and US markets. Google Partner certified.",
+    bio: "10+ years in SEO, focusing on AU markets. Google Partner certified.",
   },
   {
-    initials: "SN",
-    name: "Sarah Nguyen",
+    initials: "SI",
+    name: "Shakil Ilham",
     title: "Head of Technical SEO",
     bio: "Core Web Vitals specialist. Previously technical lead at a top-5 Melbourne e-commerce agency. Ahrefs-certified expert.",
   },
   {
-    initials: "ML",
-    name: "Marcus Lee",
+    initials: "VN",
+    name: "Vishmi Nayanathara",
     title: "Head of Content & Links",
     bio: "Former editor at The Age. 9 years building editorial link portfolios for Melbourne's leading brands and legal firms.",
   },
   {
-    initials: "EP",
-    name: "Emma Park",
+    initials: "RJ",
+    name: "Ravini Jayawardene",
     title: "Local SEO Specialist",
     bio: "Melbourne suburb-level local SEO expert. Managed Maps Pack strategy for 80+ multi-location businesses across Victoria.",
   },
@@ -124,10 +129,14 @@ export function About() {
                 <h3 className="font-display text-lg font-bold text-midnight">
                   {member.name}
                 </h3>
-                <p className="mt-1 mb-3 font-mono text-xs font-medium tracking-[0.08em] text-power-blue-deep uppercase">
+                <p className="mt-1 font-mono text-xs font-medium tracking-[0.08em] text-power-blue-deep uppercase">
                   {member.title}
                 </p>
-                <p className="text-sm leading-[1.6] text-slate">{member.bio}</p>
+                {member.bio && (
+                  <p className="mt-3 text-sm leading-[1.6] text-slate">
+                    {member.bio}
+                  </p>
+                )}
               </Reveal>
             ))}
           </ul>
